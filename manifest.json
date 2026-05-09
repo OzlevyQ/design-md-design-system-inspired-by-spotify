@@ -1,0 +1,12 @@
+{
+  "name": "Design System Inspired by Spotify",
+  "slug": "design-system-inspired-by-spotify",
+  "version": "0.1.0",
+  "description": "",
+  "author": "",
+  "tags": [],
+  "category": null,
+  "designFile": "design.md",
+  "previewLight": "references/preview.html",
+  "compatibility": "lenient"
+}
