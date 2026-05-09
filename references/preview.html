@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify-Inspired Music App Shell</title>
+  <style>:root{--bg:#121212;--surface:#181818;--interactive:#1f1f1f;--card:#252525;--mid-card:#272727;--text:#ffffff;--muted:#b3b3b3;--near:#cbcbcb;--light:#fdfdfd;--accent:#1ed760;--accent-border:#1db954;--border:#4d4d4d;--light-border:#7c7c7c;--shadow-heavy:rgba(0,0,0,0.5) 0 8px 24px;--shadow-medium:rgba(0,0,0,0.3) 0 8px 8px;--inset-border:rgb(18,18,18) 0 1px 0,rgb(124,124,124) 0 0 0 1px inset;--font:SpotifyMixUI,SpotifyMixUITitle,CircularSp-Arab,CircularSp-Hebr,CircularSp-Cyrl,CircularSp-Grek,CircularSp-Deva,"Helvetica Neue",helvetica,arial,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"MS Gothic",sans-serif}*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-width:320px;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;font-weight:400;line-height:1.25;letter-spacing:0}button,.button{font:inherit}svg{display:block;flex:0 0 auto}.app{min-height:100vh;display:grid;grid-template-rows:minmax(0,1fr) 92px;gap:8px;padding:8px;background:var(--bg)}.workspace{min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr) 296px;gap:8px}.sidebar{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}.panel{min-width:0;overflow:hidden;border-radius:8px;background:var(--surface)}.nav-panel{padding:18px 16px 14px}.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:20px}.logo-mark{width:31px;height:31px;color:var(--accent)}.brand{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--text)}.nav-list,.library-list,.queue-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}.nav-item{height:40px;display:flex;align-items:center;gap:14px;border-radius:6px;padding:0 8px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:0}.nav-item.is-active{color:var(--text);background:var(--interactive);box-shadow:var(--shadow-medium)}.nav-item.is-active .active-dot{width:6px;height:6px;margin-left:auto;border-radius:50%;background:var(--accent)}.library-panel{display:grid;grid-template-rows:auto minmax(0,1fr);padding:16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-title{margin:0;color:var(--text);font-size:24px;font-weight:700;line-height:1.1;letter-spacing:0}.small-title{margin:0;color:var(--text);font-size:16px;font-weight:700;line-height:1.3;letter-spacing:0}.icon-button{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--interactive);color:var(--text);box-shadow:none;cursor:default}.icon-button.muted{color:var(--muted)}.icon-button:hover{color:var(--text);background:var(--card)}.filter-row{display:flex;gap:8px;margin-bottom:14px}.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;border:0;border-radius:9999px;padding:8px 16px;background:var(--interactive);color:var(--text);font-size:14px;font-weight:700;line-height:1;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;white-space:nowrap}.pill.secondary{color:var(--muted);font-weight:600}.pill.outline{background:transparent;color:var(--text);box-shadow:var(--inset-border)}.library-item,.queue-item,.compact-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;padding:8px;border-radius:6px}.library-item:hover,.queue-item:hover{background:var(--interactive)}.thumb,.cover-small,.cover-tiny{position:relative;overflow:hidden;border-radius:6px;box-shadow:var(--shadow-medium);background:var(--mid-card)}.thumb{width:48px;height:48px}.thumb.one,.cover-feature.one,.cover-tiny.one{background:linear-gradient(135deg,rgba(255,164,43,0.95),rgba(190,57,92,0.8) 45%,rgba(30,30,30,0.98) 100%)}.thumb.two,.cover-feature.two,.cover-tiny.two{background:radial-gradient(circle at 24% 20%,rgba(83,157,245,0.92),transparent 35%),linear-gradient(135deg,#252525,#3b4660 45%,#181818)}.thumb.three,.cover-feature.three,.cover-tiny.three{background:linear-gradient(135deg,#eeeeee 0%,#b3b3b3 36%,#4d4d4d 37%,#181818 100%)}.thumb.four,.cover-feature.four,.cover-tiny.four{background:radial-gradient(circle at 72% 25%,rgba(243,114,127,0.9),transparent 32%),linear-gradient(160deg,#272727,#5b4165 52%,#121212)}.item-copy{min-width:0}.item-title{overflow:hidden;color:var(--text);font-size:14px;font-weight:700;line-height:1.5;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.item-meta{overflow:hidden;color:var(--muted);font-size:12px;font-weight:400;line-height:1.35;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;border-radius:8px;background:var(--bg)}.topbar{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px 8px;background:var(--bg)}.history-controls,.top-actions{display:flex;align-items:center;gap:8px}.search{width:min(380px,44vw);min-height:44px;display:flex;align-items:center;gap:12px;border-radius:500px;padding:12px 18px;background:var(--interactive);color:var(--muted);box-shadow:var(--inset-border)}.search span{overflow:hidden;font-size:14px;font-weight:400;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.profile-chip{display:flex;align-items:center;gap:8px;min-height:36px;border-radius:9999px;padding:4px 12px 4px 4px;background:var(--interactive);color:var(--text);font-size:14px;font-weight:700;letter-spacing:0}.avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--light);font-size:12px;font-weight:700;line-height:1}.content{min-height:0;overflow:auto;padding:0 20px 24px;scrollbar-width:none}.content::-webkit-scrollbar{display:none}.hero{display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px;align-items:end;min-height:236px;padding:24px;border-radius:8px;background:linear-gradient(180deg,rgba(37,37,37,0.96),rgba(24,24,24,0.96) 68%,rgba(18,18,18,1));box-shadow:var(--shadow-heavy)}.cover-large{position:relative;width:176px;aspect-ratio:1;overflow:hidden;border-radius:6px;background:radial-gradient(circle at 72% 22%,rgba(255,164,43,0.92),transparent 30%),radial-gradient(circle at 28% 72%,rgba(83,157,245,0.88),transparent 34%),linear-gradient(135deg,#f3727f 0%,#4d4d4d 52%,#121212 100%);box-shadow:var(--shadow-heavy)}.cover-large::before,.cover-large::after{content:"";position:absolute;border-radius:50%;box-shadow:inset rgba(255,255,255,0.18) 0 0 0 1px}.cover-large::before{width:112px;height:112px;right:-22px;bottom:-20px;background:rgba(18,18,18,0.72)}.cover-large::after{width:52px;height:52px;right:8px;bottom:10px;background:rgba(253,253,253,0.14)}.eyebrow{margin:0 0 8px;color:var(--near);font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0;text-transform:uppercase}.hero-title{margin:0;color:var(--light);font-size:24px;font-weight:700;line-height:1.05;letter-spacing:0}.hero-copy{max-width:560px;margin:10px 0 0;color:var(--near);font-size:16px;font-weight:400;line-height:1.35;letter-spacing:0}.meta-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}.meta-line strong{color:var(--text);font-weight:700}.hero-actions{display:flex;align-items:center;gap:12px;margin-top:18px}.play-button{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--accent);color:#000000;box-shadow:var(--shadow-medium)}.play-button:hover{transform:scale(1.03)}.module-row{margin-top:20px}.module-header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}.see-all{color:var(--muted);font-size:12px;font-weight:700;line-height:1.5;letter-spacing:1.4px;text-decoration:none;text-transform:uppercase}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mix-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;min-width:0;padding:10px;border-radius:8px;background:var(--surface)}.mix-card:hover{background:var(--interactive);box-shadow:var(--shadow-medium)}.cover-feature{width:72px;aspect-ratio:1;border-radius:6px;box-shadow:var(--shadow-medium)}.mix-title{margin:0;overflow:hidden;color:var(--text);font-size:16px;font-weight:700;line-height:1.3;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.mix-meta{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0}.track-table{overflow:hidden;border-radius:8px;background:var(--surface)}.track-row{display:grid;grid-template-columns:32px minmax(0,1.45fr) minmax(120px,0.8fr) 52px;gap:12px;align-items:center;min-height:48px;padding:0 12px;box-shadow:inset rgba(179,179,179,0.07) 0 -1px 0}.track-row.header{min-height:36px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none}.track-row:not(.header):hover{background:var(--interactive)}.track-index{color:var(--muted);font-size:14px;font-weight:400;text-align:center;letter-spacing:0}.track-main{min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}.cover-tiny{width:40px;height:40px}.track-name{overflow:hidden;color:var(--text);font-size:14px;font-weight:700;line-height:1.5;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.track-artist,.track-album,.track-time{overflow:hidden;color:var(--muted);font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}.track-time{text-align:right}.right-panel{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:16px;background:var(--surface)}.right-scroll{min-height:0;overflow:auto;scrollbar-width:none}.right-scroll::-webkit-scrollbar{display:none}.now-card{margin-bottom:18px;border-radius:8px;background:var(--interactive);box-shadow:var(--shadow-medium)}.now-art{width:100%;aspect-ratio:1.38;border-radius:8px 8px 0 0;background:radial-gradient(circle at 28% 20%,rgba(255,164,43,0.9),transparent 30%),radial-gradient(circle at 70% 76%,rgba(83,157,245,0.82),transparent 36%),linear-gradient(135deg,#f3727f,#252525 54%,#121212)}.now-copy{padding:12px}.badge{display:inline-flex;align-items:center;min-height:18px;border-radius:2px;padding:2px 6px;background:var(--card);color:var(--near);font-size:10.5px;font-weight:600;line-height:1.33;letter-spacing:0;text-transform:capitalize}.queue-list{gap:4px;margin-top:10px}.player{min-height:92px;display:grid;grid-template-columns:292px minmax(0,1fr) 292px;gap:16px;align-items:center;padding:12px 16px;border-radius:8px;background:var(--surface);box-shadow:var(--shadow-heavy)}.player-track{min-width:0;display:grid;grid-template-columns:56px minmax(0,1fr) 36px;gap:12px;align-items:center}.cover-small{width:56px;height:56px;background:radial-gradient(circle at 70% 24%,rgba(255,164,43,0.9),transparent 30%),linear-gradient(135deg,#f3727f,#252525 60%,#121212)}.player-center{min-width:0;display:grid;gap:8px;justify-items:center}.transport{display:flex;align-items:center;gap:12px}.transport .play-button{width:36px;height:36px}.progress{width:min(100%,520px);display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:0}.bar{height:4px;overflow:hidden;border-radius:9999px;background:var(--border)}.bar-fill{width:42%;height:100%;border-radius:9999px;background:var(--accent)}.player-tools{display:flex;justify-content:flex-end;align-items:center;gap:10px;min-width:0;color:var(--muted)}.volume{width:96px}.volume .bar-fill{width:68%;background:var(--near)}@media (max-width:1080px){.workspace{grid-template-columns:86px minmax(0,1fr) 280px}.brand,.nav-item span,.library-panel .section-head,.filter-row,.library-item .item-copy{display:none}.nav-panel,.library-panel{padding:14px}.nav-item{justify-content:center;padding:0}.library-list{gap:8px}.library-item{grid-template-columns:48px;justify-content:center;padding:6px}.card-grid{grid-template-columns:1fr}}@media (max-width:820px){.app{grid-template-rows:minmax(0,1fr) 84px}.workspace{grid-template-columns:1fr}.sidebar,.right-panel,.top-actions .pill,.profile-chip{display:none}.topbar{padding-inline:12px}.search{width:100%}.hero{grid-template-columns:112px minmax(0,1fr);gap:16px;min-height:184px;padding:16px}.cover-large{width:112px}.hero-copy,.meta-line,.track-album{display:none}.track-row{grid-template-columns:24px minmax(0,1fr) 42px}.track-row.header{display:none}.player{grid-template-columns:minmax(0,1fr) auto}.player-center{display:none}.player-tools{gap:4px}.volume{display:none}}@media (max-width:480px){.app{padding:6px;gap:6px}.content{padding:0 10px 18px}.topbar{min-height:58px}.history-controls{display:none}.hero{grid-template-columns:1fr;align-items:start}.cover-large{width:100%;max-width:168px}.hero-actions{margin-top:14px}.hero-title,.section-title{font-size:24px}.mix-card{grid-template-columns:58px minmax(0,1fr)}.cover-feature{width:58px}.player{min-height:84px;padding:10px}.player-track{grid-template-columns:48px minmax(0,1fr)}.cover-small{width:48px;height:48px}.player-track .icon-button{display:none}}</style>
+</head>
+<body>
+  <div class="app">
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Primary">
+        <section class="panel nav-panel">
+          <div class="logo-row">
+            <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="currentColor"/>
+              <path d="M9 12.5c5.3-1.7 10.3-1.4 15.1.8" fill="none" stroke="#121212" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10.5 16.6c4-1.1 7.7-.9 11.4.7" fill="none" stroke="#121212" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M12 20.2c2.7-.7 5.3-.5 7.8.5" fill="none" stroke="#121212" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div class="brand">Spotify</div>
+          </div>
+          <div class="nav-list">
+            <div class="nav-item is-active">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.1 12 4l8 7.1V20h-5.1v-5.2H9.1V20H4v-8.9Z" fill="currentColor"/></svg>
+              <span>Home</span>
+              <i class="active-dot" aria-hidden="true"></i>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.4 15.4 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>Search</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h3V20H5V5.5Zm5.5 0h3V20h-3V5.5Zm5.4 1.4 2.8-.9 4.2 13.5-2.8.9L15.9 6.9Z" fill="currentColor"/></svg>
+              <span>Your Library</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel library-panel">
+          <div>
+            <div class="section-head">
+              <h2 class="small-title">Your Library</h2>
+              <button class="icon-button muted" aria-label="Create playlist">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="filter-row">
+              <span class="pill secondary">Playlists</span>
+              <span class="pill secondary">Artists</span>
+            </div>
+          </div>
+          <div class="library-list">
+            <div class="library-item">
+              <div class="thumb one"></div>
+              <div class="item-copy">
+                <div class="item-title">Night Shift Focus</div>
+                <div class="item-meta">Playlist - Spotify</div>
+              </div>
+            </div>
+            <div class="library-item">
+              <div class="thumb two"></div>
+              <div class="item-copy">
+                <div class="item-title">Ambient Coding</div>
+                <div class="item-meta">Album - 2026</div>
+              </div>
+            </div>
+            <div class="library-item">
+              <div class="thumb three"></div>
+              <div class="item-copy">
+                <div class="item-title">Release Radar</div>
+                <div class="item-meta">Playlist - New music</div>
+              </div>
+            </div>
+            <div class="library-item">
+              <div class="thumb four"></div>
+              <div class="item-copy">
+                <div class="item-title">Sunday Records</div>
+                <div class="item-meta">Folder - 18 playlists</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="history-controls">
+            <button class="icon-button muted" aria-label="Back">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon-button muted" aria-label="Forward">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="search" role="search" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.4 15.4 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>What do you want to play?</span>
+          </div>
+          <div class="top-actions">
+            <span class="pill outline">Install app</span>
+            <div class="profile-chip"><span class="avatar">AE</span>Alex</div>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="hero" aria-labelledby="hero-title">
+            <div class="cover-large" aria-hidden="true"></div>
+            <div class="hero-text">
+              <p class="eyebrow">Playlist</p>
+              <h1 class="hero-title" id="hero-title">Night Shift Focus</h1>
+              <p class="hero-copy">Low-glow electronic, deep work instrumentals, and late studio tracks tuned for momentum after dark.</p>
+              <div class="meta-line"><strong>Spotify</strong><span>72 songs</span><span>4 hr 18 min</span></div>
+              <div class="hero-actions">
+                <button class="play-button" aria-label="Play Night Shift Focus">
+                  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+                </button>
+                <span class="pill outline">Follow</span>
+                <span class="pill secondary">Download</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="module-row" aria-labelledby="made-for-you">
+            <div class="module-header">
+              <h2 class="section-title" id="made-for-you">Made for tonight</h2>
+              <a class="see-all" href="#">Show all</a>
+            </div>
+            <div class="card-grid">
+              <article class="mix-card">
+                <div class="cover-feature one" aria-hidden="true"></div>
+                <div>
+                  <h3 class="mix-title">Late Desk Mix</h3>
+                  <p class="mix-meta">Jon Hopkins, Kiasmos, Rival Consoles</p>
+                </div>
+              </article>
+              <article class="mix-card">
+                <div class="cover-feature two" aria-hidden="true"></div>
+                <div>
+                  <h3 class="mix-title">Deep Work Radio</h3>
+                  <p class="mix-meta">Instrumental pulses for long sessions</p>
+                </div>
+              </article>
+              <article class="mix-card">
+                <div class="cover-feature three" aria-hidden="true"></div>
+                <div>
+                  <h3 class="mix-title">Minimal House</h3>
+                  <p class="mix-meta">Clean rhythm, no loose edges</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="module-row" aria-labelledby="tracks">
+            <div class="module-header">
+              <h2 class="section-title" id="tracks">Popular tracks</h2>
+              <a class="see-all" href="#">Queue</a>
+            </div>
+            <div class="track-table" role="table" aria-label="Popular tracks">
+              <div class="track-row header" role="row">
+                <div>#</div>
+                <div>Title</div>
+                <div>Album</div>
+                <div style="text-align:right;">Time</div>
+              </div>
+              <div class="track-row" role="row">
+                <div class="track-index">1</div>
+                <div class="track-main">
+                  <div class="cover-tiny one"></div>
+                  <div>
+                    <div class="track-name">Signal Room</div>
+                    <div class="track-artist">Floating Points</div>
+                  </div>
+                </div>
+                <div class="track-album">Night Shift Focus</div>
+                <div class="track-time">5:18</div>
+              </div>
+              <div class="track-row" role="row">
+                <div class="track-index">2</div>
+                <div class="track-main">
+                  <div class="cover-tiny two"></div>
+                  <div>
+                    <div class="track-name">Soft Machines</div>
+                    <div class="track-artist">Kelly Lee Owens</div>
+                  </div>
+                </div>
+                <div class="track-album">Ambient Coding</div>
+                <div class="track-time">4:42</div>
+              </div>
+              <div class="track-row" role="row">
+                <div class="track-index">3</div>
+                <div class="track-main">
+                  <div class="cover-tiny four"></div>
+                  <div>
+                    <div class="track-name">Afterimage Loop</div>
+                    <div class="track-artist">Rival Consoles</div>
+                  </div>
+                </div>
+                <div class="track-album">Howl</div>
+                <div class="track-time">3:55</div>
+              </div>
+              <div class="track-row" role="row">
+                <div class="track-index">4</div>
+                <div class="track-main">
+                  <div class="cover-tiny three"></div>
+                  <div>
+                    <div class="track-name">Static Bloom</div>
+                    <div class="track-artist">Nils Frahm</div>
+                  </div>
+                </div>
+                <div class="track-album">Spaces</div>
+                <div class="track-time">6:04</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="panel right-panel" aria-label="Now playing">
+        <div class="section-head">
+          <h2 class="small-title">Now playing</h2>
+          <button class="icon-button muted" aria-label="More">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="right-scroll">
+          <article class="now-card">
+            <div class="now-art" aria-hidden="true"></div>
+            <div class="now-copy">
+              <span class="badge">playing from playlist</span>
+              <h3 class="mix-title" style="margin-top:8px;">Signal Room</h3>
+              <p class="mix-meta">Floating Points</p>
+            </div>
+          </article>
+          <h3 class="small-title">Up next</h3>
+          <div class="queue-list">
+            <div class="queue-item">
+              <div class="thumb two"></div>
+              <div class="item-copy">
+                <div class="item-title">Soft Machines</div>
+                <div class="item-meta">Kelly Lee Owens</div>
+              </div>
+            </div>
+            <div class="queue-item">
+              <div class="thumb four"></div>
+              <div class="item-copy">
+                <div class="item-title">Afterimage Loop</div>
+                <div class="item-meta">Rival Consoles</div>
+              </div>
+            </div>
+            <div class="queue-item">
+              <div class="thumb three"></div>
+              <div class="item-copy">
+                <div class="item-title">Static Bloom</div>
+                <div class="item-meta">Nils Frahm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="player" aria-label="Playback controls">
+      <div class="player-track">
+        <div class="cover-small" aria-hidden="true"></div>
+        <div class="item-copy">
+          <div class="item-title">Signal Room</div>
+          <div class="item-meta">Floating Points</div>
+        </div>
+        <button class="icon-button muted" aria-label="Save">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 10.6 19C5.7 14.6 3 12.1 3 8.8A4.4 4.4 0 0 1 7.5 4.3c1.8 0 3.5.9 4.5 2.3a5.4 5.4 0 0 1 4.5-2.3A4.4 4.4 0 0 1 21 8.8c0 3.3-2.7 5.8-7.6 10.2L12 20.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="player-center">
+        <div class="transport">
+          <button class="icon-button muted" aria-label="Shuffle">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.2c2.1 0 3.2 2 4.2 4.1 1.1 2.1 2.2 4.9 5.1 4.9H20M17 13l3 3-3 3M4 17h3.2c1.1 0 1.9-.5 2.5-1.3M14.3 8.4c.6-.8 1.3-1.4 2.2-1.4H20M17 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="icon-button muted" aria-label="Previous">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17.5 6.5 8.5 12l9 5.5v-11Z" fill="currentColor"/></svg>
+          </button>
+          <button class="play-button" aria-label="Pause">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.2v13H7.5v-13Zm5.8 0h3.2v13h-3.2v-13Z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-button muted" aria-label="Next">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6.5 6.5l9 5.5-9 5.5v-11Z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-button muted" aria-label="Repeat">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h9.5l-2-2M17 17H7.5l2 2M19 7v3.5M5 13.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="progress">
+          <span>1:58</span>
+          <div class="bar"><div class="bar-fill"></div></div>
+          <span>5:18</span>
+        </div>
+      </div>
+      <div class="player-tools">
+        <button class="icon-button muted" aria-label="Queue">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-button muted" aria-label="Devices">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="9" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 19h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="volume bar" aria-hidden="true"><div class="bar-fill"></div></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
